@@ -22,6 +22,12 @@ def main() -> None:
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY)
 
+    # Read it back and show it, so a run's output proves what was written.
+    with open(OUTPUT_PATH, encoding="utf-8") as f:
+        written = f.read()
+    assert written == ENTRY, "round-trip mismatch"
+    print(written)
+
 
 if __name__ == "__main__":
     main()
